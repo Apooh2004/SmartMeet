@@ -1,0 +1,17 @@
+﻿fastapi==0.115.6
+uvicorn[standard]==0.34.0
+sqlalchemy==2.0.36
+psycopg2-binary==2.9.10
+pydantic==2.10.4
+pydantic-settings==2.7.0
+python-dotenv==1.0.1
+httpx==0.28.1
+mcp==1.2.0
+openai==1.59.3
+pytest==8.3.4
+pytest-asyncio==0.25.1
+PyJWT==2.15.1
+passlib[bcrypt]==1.9.6
+python-multipart==0.0.34
+alembic==1.20.1
+ruff==0.17.7

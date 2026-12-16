@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartMeet</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>SmartMeet</h1>
+      <p>REST, MCP, and agent-powered appointment scheduling</p>
+    </div>
+    <span id="health" class="pill">Checking API...</span>
+  </header>
+
+  <section class="status-panel" aria-label="Backend status">
+    <article class="status-card">
+      <span>API</span>
+      <strong id="apiStatus">Checking...</strong>
+    </article>
+    <article class="status-card">
+      <span>Database</span>
+      <strong id="databaseStatus">Checking...</strong>
+    </article>
+    <article class="status-card">
+      <span>Agent</span>
+      <strong id="agentStatus">Checking...</strong>
+    </article>
+    <article class="status-card">
+      <span>MCP</span>
+      <strong id="mcpStatus">Checking...</strong>
+    </article>
+  </section>
+
+  <main class="grid">
+    <section class="cardspan">
+      <div class="card">
+        <h2>Access</h2>
+        <div class="row">
+          <input id="regName" placeholder="Name">
+          <input id="regEmail" placeholder="Email">
+          <input id="regPassword" type="password" placeholder="Password">
+        </div>
+        <div class="row">
+          <button id="registerBtn">Register</button>
+          <button id="loginBtn">Login</button>
+          <span id="authStatus" role="status">Not signed in</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Book appointment</h2>
+        <label>Title<input id="apptTitle" value="Project review"></label>
+        <div class="row">
+          <label>Date<input id="apptDate" type="date"></label>
+          <label>Start<input id="apptStart" type="time" value="15:00"></label>
+          <label>End<input id="apptEnd" type="time" value="16:00"></label>
+        </div>
+        <div class="row">
+          <label>Timezone<input id="apptTz" value="UTC"></label>
+          <label>Participants (comma-separated IDs)<input id="apptParticipants" placeholder="2,3"></label>
+        </div>
+        <label>Idempotency key (optional)<input id="apptIdem" placeholder="booking-request-1"></label>
+        <button id="bookBtn" class="primary">Create appointment</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Appointments</h2>
+        <button id="refreshBtn">Refresh</button>
+      </div>
+      <div id="appointmentList" class="list">Set a user ID, then refresh.</div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Agent chat</h2>
+        <button id="newConversationBtn">New conversation</button>
+      </div>
+      <label>Conversation ID<input id="conversationId" type="number" min="1" placeholder="1"></label>
+      <div id="chat" class="chat"></div>
+      <div class="row">
+        <input id="chatInput" placeholder="Schedule a project review tomorrow at 15:00 for 1 hour">
+        <button id="sendBtn" class="primary">Send</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>Logs</h2>
+        <button id="refreshLogsBtn">Refresh</button>
+      </div>
+      <div id="logs" class="list">Set a user ID, then refresh.</div>
+    </section>
+
+    <section class="card cardspan">
+      <h2>Response</h2>
+      <pre id="output">Ready.</pre>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
